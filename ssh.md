@@ -1,0 +1,1 @@
+ssh -i "aws-bored-games-ec2-host-key-pair.pem" {host_name}
