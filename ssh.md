@@ -1,1 +1,1 @@
-ssh -i "aws-bored-games-ec2-host-key-pair.pem" {host_name}
+ssh -i "aws-bored-games-ec2-host-key-pair.pem" ec2-user@{host_name}
