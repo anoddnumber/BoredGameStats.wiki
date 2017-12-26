@@ -45,6 +45,7 @@ I am trying out the mod_wsgi package which "provides an Apache module that imple
 `[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181]   File "/home/ec2-user/projects/BoredGameStats/src/web_server/web_server.py", line 2, in <module>`
 `[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181]     import config`
 `[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181] ModuleNotFoundError: No module named 'config'`
+  * Turns out there was a problem in the import statement in the web_server file. I fixed it and it works now.
 
 Resources:
 * http://flask.pocoo.org/docs/0.12/deploying/mod_wsgi/
