@@ -23,6 +23,10 @@ I am trying out the mod_wsgi package which "provides an Apache module that imple
                         `^`
     `compilation terminated.`
     `error: command 'gcc' failed with exit status 1`
+  * Looked at this thread: https://github.com/GrahamDumpleton/mod_wsgi/issues/87
+  * Turns out I need the development version of Python
+    * sudo yum install python36-devel
+  * Now I installed mod_wsgi successfully
 
 Resources:
 * http://flask.pocoo.org/docs/0.12/deploying/mod_wsgi/
