@@ -27,6 +27,9 @@ I am trying out the mod_wsgi package which "provides an Apache module that imple
   * Turns out I need the development version of Python
     * sudo yum install python36-devel
   * Now I installed mod_wsgi successfully
+* I'm able to start the server with a default page
+  * ./VIRTUALENV/bin/mod_wsgi-express start-server
+* However, I wasn't able to view it from my web browser because there were no inbound rules for port 8000 on my AWS instance. I added it as an inbound rule through the AWS console and I am now able to view it through my browser.
 
 Resources:
 * http://flask.pocoo.org/docs/0.12/deploying/mod_wsgi/
