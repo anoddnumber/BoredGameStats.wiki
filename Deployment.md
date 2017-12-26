@@ -52,7 +52,10 @@ Summary to run the web server:
 * ssh into the AWS host
 * git pull the latest code
 * activate the virtual environment (source VIRTUAL_ENV/bin/activate)
-* run this: mod_wsgi-express start-server boredgames.wsgi
+* run this: mod_wsgi-express start-server boredgames.wsgi &
+* To kill the server, run the job in the foreground with fg
+* Use Control C to kill the server
+* Note: if there are more jobs in the background, use the "jobs" command to see what they are. Use "bg" and "fg" followed by the job number to move them between the background and foreground.
 
 Resources:
 * http://flask.pocoo.org/docs/0.12/deploying/mod_wsgi/
