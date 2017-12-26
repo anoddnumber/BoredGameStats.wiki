@@ -30,6 +30,21 @@ I am trying out the mod_wsgi package which "provides an Apache module that imple
 * I'm able to start the server with a default page
   * ./VIRTUALENV/bin/mod_wsgi-express start-server
 * However, I wasn't able to view it from my web browser because there were no inbound rules for port 8000 on my AWS instance. I added it as an inbound rule through the AWS console and I am now able to view it through my browser.
+* In order to run our application, we have to create a .wsgi file. According to the flask documentation, it probably only needs to have "from yourapplication import app as application" in it. I tried from web_server.web-server import app as application" but looks like dashes aren't allowed in import statements. I renamed web-server.py to web_server.
+* Now I'm getting another error: 
+
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181] mod_wsgi (pid=17461): Target WSGI script '/tmp/mod_wsgi-localhost:8000:500/handler.wsgi' cannot be loaded as Python module.`
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181] mod_wsgi (pid=17461): Exception occurred processing WSGI script '/tmp/mod_wsgi-localhost:8000:500/handler.wsgi'.`
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181] Traceback (most recent call last):`
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181]   File "/tmp/mod_wsgi-localhost:8000:500/handler.wsgi", line 94, in <module>`
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181]     recorder_directory=recorder_directory)`
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181]   File "/home/ec2-user/projects/BoredGameStats/VIRTUALENV/local/lib/python3.6/site-packages/mod_wsgi/server/__init__.py", line 1400, in __init__`
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181]     exec(code, self.module.__dict__)`
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181]   File "/home/ec2-user/projects/BoredGameStats/boredgames.wsgi", line 1, in <module>`
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181]     from web_server.web_server import app as application`
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181]   File "/home/ec2-user/projects/BoredGameStats/src/web_server/web_server.py", line 2, in <module>`
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181]     import config`
+`[Tue Dec 26 23:23:14 2017] [error] [client 216.243.38.181] ModuleNotFoundError: No module named 'config'`
 
 Resources:
 * http://flask.pocoo.org/docs/0.12/deploying/mod_wsgi/
