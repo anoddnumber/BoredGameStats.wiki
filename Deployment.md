@@ -51,10 +51,11 @@ I am trying out the mod_wsgi package which "provides an Apache module that imple
 Summary to run the web server:
 * ssh into the AWS host
 * git pull the latest code
-* activate the virtual environment (source VIRTUAL_ENV/bin/activate)
-* run this: mod_wsgi-express start-server boredgames.wsgi &
-* To kill the server, run the job in the foreground with fg
-* Use Control C to kill the server
+* activate the virtual environment (source VIRTUALENV/bin/activate)
+* run this: mod_wsgi-express start-server boredgames.wsgi & - If the web server is already running, it will tell you the process ID. Kill it with "kill {process id} and rerun the above command.
+
+Random Notes:
+* To kill the server if it is running in the foreground, run Control C.
 * Note: if there are more jobs in the background, use the "jobs" command to see what they are. Use "bg" and "fg" followed by the job number to move them between the background and foreground.
 
 Resources:
