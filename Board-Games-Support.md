@@ -1,4 +1,4 @@
-Board games
+## Board games
 - team support
 - date
 - name
@@ -8,5 +8,8 @@ Board games
 - time
 - notes/remarks
 - Andy's special bored game status applied? y/n
+
+## Data Format
+
 
 
