@@ -7,4 +7,6 @@ Board games
 - voided flag
 - time
 - notes/remarks
+- Andy's special bored game status applied? y/n
+
 
